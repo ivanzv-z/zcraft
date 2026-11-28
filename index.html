@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>›Z_ Server</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#315BFF; --blue-soft:#5a7bff; --coral:#FF7043;
+    --bg:#0b0c11; --bg2:#101219; --panel:#13151e; --panel2:#171a24;
+    --line:#22252f; --line2:#2d313d;
+    --txt:#edeef2; --dim:#9497a3; --faint:#6b6e7a;
+    --r:14px;
+    --ease:cubic-bezier(0.23,1,0.32,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  ::selection{background:var(--blue);color:#fff}
+  ::-webkit-scrollbar{width:11px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:var(--line2);border-radius:6px;border:3px solid var(--bg)}
+  ::-webkit-scrollbar-thumb:hover{background:#3a3e4a}
+  body{
+    background:var(--bg); color:var(--txt);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  a{color:inherit}
+  .mono{font-family:'JetBrains Mono',monospace}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,12,17,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1000px;margin:0 auto;padding:0 24px;height:66px;display:flex;align-items:center;justify-content:space-between}
+  .logo{font-family:'Press Start 2P',monospace;font-size:16px;display:flex;align-items:center;gap:1px;text-decoration:none}
+  .logo .p{color:var(--coral)}.logo .z{color:var(--blue-soft)}.logo .c{color:var(--txt);animation:blink 1.2s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .nav-links{display:flex;gap:28px;font-size:14px}
+  .nav-links a{color:var(--dim);text-decoration:none;transition:color .18s var(--ease)}
+  .nav-links a:hover{color:var(--txt)}
+  @media(max-width:620px){.nav-links{display:none}}
+
+  /* hero */
+  header{padding:92px 0 72px;position:relative;overflow:hidden}
+  .hero-glow{position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:760px;height:480px;background:radial-gradient(ellipse at center,rgba(49,91,255,.22),transparent 68%);pointer-events:none;z-index:0}
+  header .wrap{position:relative;z-index:1}
+  .status{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--dim);margin-bottom:26px}
+  .status .d{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.7)}
+  h1{font-size:clamp(40px,8vw,74px);line-height:1.02;font-weight:700;letter-spacing:-0.035em;margin-bottom:24px}
+  h1 em{font-style:normal;color:var(--blue-soft)}
+  .lead{font-size:clamp(16px,2.3vw,19px);color:var(--dim);max-width:52ch;margin-bottom:36px}
+  .cta{display:flex;gap:13px;flex-wrap:wrap}
+  .btn{
+    font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:11px;border:1px solid transparent;
+    transition:transform .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease);
+  }
+  .btn svg{width:17px;height:17px}
+  .btn:active{transform:scale(0.97)}
+  .btn-primary{background:var(--blue);color:#fff}
+  @media(hover:hover){.btn-primary:hover{background:var(--blue-soft)}}
+  .btn-line{background:transparent;border-color:var(--line2);color:var(--txt)}
+  @media(hover:hover){.btn-line:hover{border-color:var(--faint);background:var(--panel)}}
+
+  /* connect panel */
+  .connect{margin-top:52px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;max-width:620px}
+  .connect-top{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--line);background:#0e0f15}
+  .connect-top i{width:11px;height:11px;border-radius:50%;background:var(--line2)}
+  .connect-top span{margin-left:8px;font-size:12.5px;color:var(--faint)}
+  .connect-body{padding:8px 0}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px}
+  .row+.row{border-top:1px solid var(--line)}
+  .row .lbl{font-size:12.5px;color:var(--faint);margin-bottom:3px}
+  .row .adr{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:var(--txt)}
+  .copy{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim);background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;cursor:pointer;flex-shrink:0;transition:all .16s var(--ease)}
+  .copy:active{transform:scale(0.95)}
+  @media(hover:hover){.copy:hover{color:var(--txt);border-color:var(--faint)}}
+  .copy.done{color:#4ade80;border-color:rgba(74,222,128,.4)}
+
+  /* section */
+  section{padding:76px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-0.03em;margin-bottom:10px}
+  .sec-lead{color:var(--dim);font-size:16px;max-width:54ch;margin-bottom:44px}
+
+  /* steps timeline */
+  .steps{position:relative;padding-left:8px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:22px;padding-bottom:34px;position:relative}
+  .step:last-child{padding-bottom:0}
+  .step::before{content:"";position:absolute;left:21px;top:46px;bottom:-4px;width:1px;background:var(--line2)}
+  .step:last-child::before{display:none}
+  .step .n{width:44px;height:44px;border-radius:11px;background:var(--panel);border:1px solid var(--line2);display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px;color:var(--blue-soft);z-index:1}
+  .step h3{font-size:18px;font-weight:600;margin-bottom:5px}
+  .step p{color:var(--dim);font-size:15px;max-width:60ch}
+  .step p b{color:var(--txt);font-weight:600}
+  .step a{color:var(--blue-soft);text-decoration:none;border-bottom:1px solid rgba(90,123,255,.35)}
+  @media(hover:hover){.step a:hover{border-color:var(--blue-soft)}}
+
+  /* downloads */
+  .feat{display:flex;align-items:center;gap:24px;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line2);border-radius:var(--r);padding:28px;box-shadow:0 24px 50px -30px rgba(49,91,255,.5)}
+  .feat .ic{flex-shrink:0;width:60px;height:60px;border-radius:13px;background:rgba(49,91,255,.12);border:1px solid rgba(49,91,255,.3);display:grid;place-items:center;color:var(--blue-soft)}
+  .feat .ic svg{width:28px;height:28px}
+  .feat .meta{flex:1;min-width:0}
+  .feat h3{font-size:19px;font-weight:600;margin-bottom:3px}
+  .feat p{color:var(--dim);font-size:14px}
+  @media(max-width:560px){.feat{flex-direction:column;text-align:center}.feat .btn{width:100%;justify-content:center}}
+  .tools{display:flex;gap:14px;margin-top:16px}
+  @media(max-width:560px){.tools{flex-direction:column}}
+  .tool{flex:1;display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-decoration:none;transition:border-color .18s var(--ease),transform .18s var(--ease)}
+  @media(hover:hover){.tool:hover{border-color:var(--line2);transform:translateY(-2px)}}
+  .tool .ic2{width:40px;height:40px;border-radius:10px;background:var(--bg2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--dim);flex-shrink:0}
+  .tool .ic2 svg{width:20px;height:20px}
+  .tool h4{font-size:15px;font-weight:600}
+  .tool span{font-size:13px;color:var(--faint)}
+  .tool .arr{margin-left:auto;color:var(--faint);transition:transform .18s var(--ease)}
+  @media(hover:hover){.tool:hover .arr{transform:translate(2px,-2px);color:var(--dim)}}
+  .hint{margin-top:22px;display:flex;gap:12px;align-items:flex-start;color:var(--faint);font-size:13.5px;max-width:62ch}
+  .hint svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:var(--coral)}
+
+  /* mods */
+  .mg{margin-bottom:30px}
+  .mg:last-child{margin-bottom:0}
+  .mg>h4{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:8px 13px;transition:border-color .16s var(--ease),color .16s var(--ease)}
+  @media(hover:hover){.chip:hover{color:var(--txt);border-color:var(--line2)}}
+  .chip b{color:var(--txt);font-weight:600}
+
+  footer{border-top:1px solid var(--line);padding:44px 0}
+  .foot-in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer p{color:var(--faint);font-size:14px}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s var(--ease) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a href="#" class="logo"><span class="p">›</span><span class="z">Z</span><span class="c">_</span></a>
+    <div class="nav-links">
+      <a href="#entrar">Cómo entrar</a>
+      <a href="#descargas">Descargas</a>
+      <a href="#mods">Mods</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="status reveal"><span class="d"></span> Servidor en línea · Java 1.21.1 con Fabric</div>
+    <h1 class="reveal" style="animation-delay:.05s">Entra a nuestro<br><em>Minecraft</em> con mods</h1>
+    <p class="lead reveal" style="animation-delay:.1s">Un mundo con estructuras nuevas, mazmorras, cocina y mochilas. Todo lo que necesitas para unirte está aquí abajo.</p>
+    <div class="cta reveal" style="animation-delay:.15s">
+      <a href="#entrar" class="btn btn-primary">Cómo entrar</a>
+      <a href="#descargas" class="btn btn-line">Ver descargas</a>
+    </div>
+
+    <div class="connect reveal" style="animation-delay:.2s">
+      <div class="connect-top"><i></i><i></i><i></i><span class="mono">conexión</span></div>
+      <div class="connect-body">
+        <div class="row">
+          <div>
+            <div class="lbl">Desde fuera de casa · con Tailscale</div>
+            <div class="adr" id="a1">minecraft:25565</div>
+          </div>
+          <button class="copy" data-c="minecraft:25565">Copiar</button>
+        </div>
+        <div class="row">
+          <div>
+            <div class="lbl">En la misma red local</div>
+            <div class="adr" id="a2">192.168.1.216:25565</div>
+          </div>
+          <button class="copy" data-c="192.168.1.216:25565">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="entrar">
+  <div class="wrap">
+    <h2>Cómo entrar</h2>
+    <p class="sec-lead">Cinco pasos y estás dentro. La primera vez lleva un par de minutos; después solo abres y juegas.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <div><h3>Instala la Modrinth App</h3><p>Es el lanzador donde van los mods. La tienes en descargas. Ábrela e inicia sesión con tu cuenta de Minecraft.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h3>Crea una instancia Fabric 1.21.1</h3><p>Dentro de la app, pulsa el botón de añadir, elige <b>Fabric</b> y como versión del juego <b>1.21.1</b>.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h3>Añade el pack de mods</h3><p>Descarga el pack, descomprímelo y copia las carpetas <b>mods</b>, <b>resourcepacks</b> y <b>shaderpacks</b> dentro de la carpeta de la instancia.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">4</div>
+        <div><h3>Instala Tailscale si juegas desde fuera</h3><p>Solo hace falta si no estás en casa. Instálalo, inicia sesión y acepta el enlace de invitación que te pasemos.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">5</div>
+        <div><h3>Conéctate y ajusta</h3><p>En <b>Multijugador</b>, añade el servidor con la dirección de arriba. Dentro, activa el shader <b>Complementary</b> y el paquete <b>Fresh Animations</b> en opciones.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="descargas">
+  <div class="wrap">
+    <h2>Descargas</h2>
+    <p class="sec-lead">Todo lo que necesitas en un sitio. Empieza por el pack de mods, que es lo único obligatorio.</p>
+
+    <div class="feat">
+      <div class="ic">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>
+      </div>
+      <div class="meta">
+        <h3>Pack de mods del servidor</h3>
+        <p>Todos los mods, texturas y shaders listos para copiar en tu instancia.</p>
+      </div>
+      <a href="https://github.com/ivanzv-z/zcraft/releases/latest/download/pack-cliente.tar.gz" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
+        Descargar pack
+      </a>
+    </div>
+
+    <div class="tools">
+      <a class="tool" href="https://modrinth.com/app" target="_blank" rel="noopener">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 11 7-7 7 7M12 4v12m-7 4h14"/></svg></div>
+        <div><h4>Modrinth App</h4><span>El lanzador con los mods</span></div>
+        <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      </a>
+      <a class="tool" href="https://tailscale.com/download" target="_blank" rel="noopener">
+        <div class="ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <div><h4>Tailscale</h4><span>Para jugar desde fuera</span></div>
+        <div class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></div>
+      </a>
+    </div>
+
+    <div class="hint">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+      <span>El botón descarga el pack desde la última release del repositorio en GitHub. Funciona en cuanto publiquéis una release con el archivo pack-cliente.tar.gz adjunto.</span>
+    </div>
+  </div>
+</section>
+
+<section id="mods">
+  <div class="wrap">
+    <h2>Qué llevamos</h2>
+    <p class="sec-lead">Unos 25 mods elegidos para dar mundo y vida sin cargar el servidor.</p>
+
+    <div class="mg">
+      <h4>Mundo y exploración</h4>
+      <div class="chips">
+        <div class="chip"><b>Terralith</b> biomas</div>
+        <div class="chip"><b>Structory</b> ruinas</div>
+        <div class="chip"><b>Dungeons &amp; Taverns</b></div>
+        <div class="chip"><b>YUNG's</b> mazmorras</div>
+        <div class="chip"><b>Nullscape</b> el End</div>
+        <div class="chip"><b>Waystones</b> teletransporte</div>
+        <div class="chip"><b>Lootr</b> botín por jugador</div>
+      </div>
+    </div>
+
+    <div class="mg">
+      <h4>Vida y construcción</h4>
+      <div class="chips">
+        <div class="chip"><b>Farmer's Delight</b> cocina</div>
+        <div class="chip"><b>Supplementaries</b></div>
+        <div class="chip"><b>Macaw's Furniture</b></div>
+        <div class="chip"><b>Comforts</b> sacos de dormir</div>
+        <div class="chip"><b>Traveler's Backpack</b></div>
+        <div class="chip"><b>Better Combat</b></div>
+        <div class="chip"><b>Friends &amp; Foes</b></div>
+      </div>
+    </div>
+
+    <div class="mg">
+      <h4>Interfaz y rendimiento</h4>
+      <div class="chips">
+        <div class="chip"><b>EMI</b> recetas</div>
+        <div class="chip"><b>Jade</b> info</div>
+        <div class="chip"><b>AppleSkin</b></div>
+        <div class="chip"><b>Sodium</b> + <b>Iris</b></div>
+        <div class="chip"><b>Complementary</b> shaders</div>
+        <div class="chip"><b>Fresh Animations</b></div>
+        <div class="chip"><b>Sound Physics</b></div>
+        <div class="chip"><b>Xaero's</b> mapa</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <a href="#" class="logo"><span class="p">›</span><span class="z">Z</span><span class="c">_</span></a>
+    <p>Servidor de Minecraft, hecho por Iván Z</p>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(b=>{
+    b.addEventListener('click',()=>{
+      navigator.clipboard.writeText(b.dataset.c).then(()=>{
+        const o=b.textContent;b.textContent='Copiado';b.classList.add('done');
+        setTimeout(()=>{b.textContent=o;b.classList.remove('done')},1400);
+      });
+    });
+  });
+</script>
+</body>
+</html>
